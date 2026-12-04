@@ -1,0 +1,41 @@
+name: Prípad Eva – iOS appka
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'pripad-eva/**'
+      - 'pripad-eva-ios/**'
+      - '.github/workflows/pripad-eva-ios.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pripad-eva-ios
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build IPA
+        run: bash pripad-eva-ios/build.sh
+
+      - name: Zverejniť IPA (release "ios-latest")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ios-latest --yes --cleanup-tag || true
+          gh release create ios-latest pripad-eva-ios/build/PripadEva.ipa \
+            --title "Prípad Eva – iOS (build ${{ github.run_number }})" \
+            --notes "Otvor na iPhone v Safari, stiahni PripadEva.ipa a nainštaluj cez SideStore (+ → vybrať súbor)." \
+            --latest=false
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PripadEva-ipa
+          path: pripad-eva-ios/build/PripadEva.ipa
