@@ -143,17 +143,7 @@ body.inmenu #subs,body.inmenu #orb,body.inmenu #who{opacity:0 !important;pointer
 /* ---------- hlavné menu (podľa návrhu: statické, bez dažďa a pohybu) ---------- */
 #start{padding:0;background:#151515;overflow:hidden;font-family:'Instrument Sans',Inter,var(--font);color:#f2f2f2}
 #start .art{position:absolute;inset:0;z-index:0;pointer-events:none}
-#start .art img{position:absolute;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
-#start .art .full{display:none}
-#start .art .layers{position:absolute;top:0;left:50%;width:390px;height:844px;margin-left:-195px}
-#start .art .photo{left:-345px;top:42px;width:990px}
-#start .art .layers{transform-origin:50% 0}
-@media (max-height:800px){#start .art .layers{transform:scale(.9)}}
-@media (max-height:740px){#start .art .layers{transform:scale(.82)}#start .card .title{top:56px}#start .card .bottom{bottom:36px}}
-@media (max-height:660px){#start .art .layers{transform:scale(.74)}}
-#start .art .layers::before,#start .art .layers::after{content:"";position:absolute;left:-400px;right:-400px;z-index:1}
-#start .art .layers::before{top:25px;height:70px;background:linear-gradient(#151515,rgba(21,21,21,0))}
-#start .art .layers::after{top:625px;height:90px;background:linear-gradient(rgba(21,21,21,0),#151515)}
+#start .art .fig{position:absolute;inset:0;width:100%;height:100%;display:block}
 #start .art{transition:opacity .4s ease}
 #start:has(#menuScenes:not([hidden])) .art,#start:has(#menuConfirm:not([hidden])) .art{opacity:.18}
 #start:has(#menuScenes:not([hidden])) .title{visibility:hidden}
@@ -185,9 +175,6 @@ body.inmenu #subs,body.inmenu #orb,body.inmenu #who{opacity:0 !important;pointer
 #start .note svg{width:14px;height:14px;flex:none}
 /* na šírku: návrh „Počítač“ */
 @media (min-aspect-ratio:4/3){
-  #start .art .layers{display:none}
-  #start{background:#141414}
-  #start .art .full{display:block;right:0;left:auto;top:50%;height:min(100vh,calc(100vw / 1.5));width:auto;transform:translateY(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 25%),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
   #start .title{left:96px;right:auto;top:190px;width:460px;align-items:flex-start;text-align:left;gap:18px}
   #start .card .k{position:fixed;top:54px;left:96px;font-size:12px;font-weight:400;letter-spacing:.3em;line-height:1}
   #start .card h1{font-size:84px;line-height:.98;letter-spacing:-.025em}
@@ -253,7 +240,7 @@ body.inmenu #subs,body.inmenu #orb,body.inmenu #who{opacity:0 !important;pointer
 </div>
 
 <div id="start">
-  <div class="art"><img class="full" src="s/menu_odznak.jpg" alt=""><div class="layers"><img class="photo" src="s/menu_odznak.jpg" alt=""></div></div>
+  <div class="art"><canvas class="fig" aria-hidden="true"></canvas></div>
   <div class="card">
     <div class="title">
       <div class="k">AUDIO DETEKTÍVKA</div>
@@ -909,5 +896,6 @@ $('#again').addEventListener('click',async()=>{ menuMusicOff(1000); clearSave();
 document.body.classList.add('inmenu'); refreshMenu(); menuMusicOn();
 visualScene('car'); rainOn=true; materialize($('#start .card'));
 </script>
+<script type="module" src="s/figura.js"></script>
 </body>
 </html>
