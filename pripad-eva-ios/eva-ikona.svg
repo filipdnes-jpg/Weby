@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>EVA</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2a2c"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+<mask id="eva" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+<rect width="1024" height="1024" fill="#000"/>
+<g transform="translate(90.95,62.53) scale(2.1053)"><g transform="matrix(1.299,-0.75,1.299,0.75,70.1,140.0)"><path d="M7 7H93V93H7Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="7"/>
+<path d="M46 29H97V41H46Z M46 59H97V71H46Z" fill="#000" stroke="#000" stroke-linejoin="round" stroke-width="7"/></g>
+<g transform="matrix(1.299,0.75,0,1.5,70.1,140.0)"><path d="M7 7H34L50 44L66 7H93L77 93H23Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="7"/></g>
+<g transform="matrix(1.299,-0.75,0,1.5,200,215)"><path d="M23 7H77L93 93H63L59 79H41L37 93H7Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="7"/>
+<path d="M43 62H57L50 34Z" fill="#000" stroke="#000" stroke-linejoin="round" stroke-width="5"/></g></g>
+</mask>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<rect width="1024" height="1024" fill="#fff" mask="url(#eva)"/>
+</svg>
