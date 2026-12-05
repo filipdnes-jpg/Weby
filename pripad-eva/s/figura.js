@@ -1,5 +1,5 @@
-// Prípad Eva – hlavné menu: agentka z bodiek (WebGL2) na čiernom pozadí „waves“.
-// Postava: s/figura.txt (base64 bodov, upiecť z modelu agentka.glb). Beží len keď je menu zobrazené.
+// Prípad Eva – hlavné menu: ruka a padajúci odznak z bodiek (WebGL2) na čiernom pozadí „waves“.
+// Body: s/figura.txt (base64, reliéf vypočítaný z jasu obrázka s rukou a odznakom). Beží len keď je menu zobrazené.
 // WebGL2 particle figure: HDR additive points, a cheap bloom, and a cursor field
 // that scatters particles in screen space and lets them spring back as it fades.
 
@@ -377,7 +377,7 @@ async function initScene(canvas                   , opts                        
 
     mx += (tmx - mx) * 0.04;
     my += (tmy - my) * 0.04;
-    const model = mul(rotY(0.3 + Math.sin(time * 0.17) * 0.05 + mx * 0.16), rotX(my * 0.06));
+    const model = mul(rotY(-0.18 + Math.sin(time * 0.17) * 0.05 + mx * 0.22), rotX(0.08 + my * 0.08));
     const sweep = -1.6 + ((time * 0.32) % 3.6) * 1.2; // light passes every ~11 s
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, hdr.fb);
@@ -469,8 +469,8 @@ const canvas = startEl && startEl.querySelector(".fig");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // framing: on a wide screen the figure stands right of the text, on a phone between title and buttons
 const menuLayout = (w, h) => {
-  if (w / h >= 4 / 3) return { visH: 1.85, topY: 0.68, shiftX: 0.36, count: 150000 };
-  return { visH: 3.5, topY: 1.58, shiftX: 0.0, count: 90000 };
+  if (w / h >= 4 / 3) return { visH: 2.5, topY: 0.95, shiftX: 0.32, count: 150000 };
+  return { visH: 5.4, topY: 2.05, shiftX: -0.06, count: 70000 };
 };
 if (canvas) {
   initScene(canvas, { layout: menuLayout, reduced: reducedMotion, src: "s/figura.txt" })
