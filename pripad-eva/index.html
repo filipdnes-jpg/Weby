@@ -7,7 +7,7 @@
 <title>Prípad Eva</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#05060a; --fg:rgba(255,255,255,.94); --fg2:rgba(255,255,255,.62); --fg3:rgba(255,255,255,.38);
@@ -140,67 +140,68 @@ body.inmenu #subs,body.inmenu #orb,body.inmenu #who{opacity:0 !important;pointer
 #pauseMenu{z-index:7;background:rgba(5,7,13,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
 
-/* ---------- hlavné menu (podľa návrhu: statické, bez dažďa a pohybu) ---------- */
-#start{padding:0;background:#151515;overflow:hidden;font-family:'Instrument Sans',Inter,var(--font);color:#f2f2f2}
-#start .art{position:absolute;inset:0;z-index:0;pointer-events:none}
-#start .art img{position:absolute;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
-#start .art .full{display:none}
-#start .art .layers{position:absolute;top:0;left:50%;width:390px;height:844px;margin-left:-195px}
-#start .art .photo{left:-345px;top:42px;width:990px}
-#start .art .layers{transform-origin:50% 0}
-@media (max-height:800px){#start .art .layers{transform:scale(.9)}}
-@media (max-height:740px){#start .art .layers{transform:scale(.82)}#start .card .title{top:56px}#start .card .bottom{bottom:36px}}
-@media (max-height:660px){#start .art .layers{transform:scale(.74)}}
-#start .art .layers::before,#start .art .layers::after{content:"";position:absolute;left:-400px;right:-400px;z-index:1}
-#start .art .layers::before{top:25px;height:70px;background:linear-gradient(#151515,rgba(21,21,21,0))}
-#start .art .layers::after{top:625px;height:90px;background:linear-gradient(rgba(21,21,21,0),#151515)}
-#start .art{transition:opacity .4s ease}
-#start:has(#menuScenes:not([hidden])) .art,#start:has(#menuConfirm:not([hidden])) .art{opacity:.18}
-#start:has(#menuScenes:not([hidden])) .title{visibility:hidden}
-#start .card{z-index:5;position:relative;width:100%;height:100%;max-height:100%;border-radius:0;padding:0;background:none !important;border:0 !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;text-align:center}
-#start .title{position:absolute;left:0;right:0;top:92px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-#start .card .k{margin:0;font:500 13px/normal 'Instrument Sans',Inter,var(--font);letter-spacing:.32em;color:#9a9a9a;text-transform:none}
-#start .card h1{margin:0;font:500 52px/1.02 'Instrument Sans',Inter,var(--font);letter-spacing:-.02em;color:#f2f2f2;white-space:nowrap;text-transform:none;text-shadow:none}
-#start .tag{margin:6px 0 0;font-size:15px;line-height:1.45;color:#b5b5b5;max-width:270px}
-#start .tag .wide{display:none}
-#start .bottom{position:absolute;left:0;right:0;bottom:64px;display:flex;flex-direction:column;align-items:center;gap:18px}
-#start .menu{margin:0;width:auto;align-items:center}
-#start #menuMain{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:28px;row-gap:0}
+/* ---------- hlavné menu „Duch v hmle“ (podľa návrhu na plátne) ---------- */
+/* 1 jednotka návrhu = --u; mobil: návrh 390×844, počítač: návrh 1280×800 */
+#start{--u:min(calc(100dvh / 844),calc(100vw / 360));--ink:#e3f4fb;padding:0;overflow:hidden;color:var(--ink);font-family:'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;
+  background:linear-gradient(180deg,#8a9298 0%,#7f878e 50%,#4d5257 100%)}
+#start .art{position:absolute;top:0;left:50%;width:calc(var(--u)*390);height:calc(var(--u)*844);margin-left:calc(var(--u)*-195);z-index:0;pointer-events:none;transition:opacity .4s ease}
+#start .art .ph{position:absolute;left:calc(var(--u)*-123);top:calc(var(--u)*-2);width:calc(var(--u)*563);height:calc(var(--u)*846);background:url(s/menu_duch.jpg) center/cover no-repeat}
+#start .art .aim{position:absolute;left:calc(var(--u)*247);top:calc(var(--u)*323);width:calc(var(--u)*46);height:calc(var(--u)*46)}
+#start .art .eva{position:absolute;left:calc(var(--u)*42);top:calc(var(--u)*136);font-size:calc(var(--u)*116);line-height:1;font-weight:400}
+#start .art .pripad{position:absolute;left:calc(var(--u)*49);top:calc(var(--u)*118);font-size:calc(var(--u)*19);line-height:1;font-weight:500;letter-spacing:.42em;white-space:nowrap}
+#start .deco{position:absolute;z-index:4;pointer-events:none}
+#start .deco i{display:block;height:2px;background:var(--ink)}
+#start .deco.tr{right:28px;top:56px}#start .deco.tr i{width:22px}
+#start .deco.bl{left:28px;bottom:44px;display:flex;gap:10px;align-items:center}
+#start .deco.bl i:nth-child(1){width:14px}#start .deco.bl i:nth-child(2){width:3px}#start .deco.bl i:nth-child(3){width:56px}#start .deco.bl i:nth-child(4){width:26px}
+#start:has(#menuScenes:not([hidden])) .art,#start:has(#menuConfirm:not([hidden])) .art{opacity:.25}
+#start .card{z-index:5;position:relative;width:100%;height:100%;max-height:100%;border-radius:0;padding:0;background:none !important;border:0 !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;text-align:left}
+/* mobil: nadpis kreslí .art (PRÍPAD + zvislé EVA), textový nadpis ostáva len pre čítačky */
+#start .title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#start .bottom{position:absolute;left:max(28px,calc(50% - var(--u)*195 + var(--u)*28));top:calc(var(--u)*612);display:block}
+#start .menu{margin:0;width:auto;align-items:flex-start;gap:calc(var(--u)*4)}
+#start #menuMain{display:flex;flex-direction:column}
 #start #menuMain[hidden]{display:none}
-#start #menuMain::before{content:"";flex-basis:100%;height:0;order:-1}
-#start .cta{appearance:none;background:none;box-shadow:none;border:0;border-radius:0;width:auto;padding:12px 4px;color:#bdbdbd;font:400 15px/1.5 'Instrument Sans',Inter,var(--font);letter-spacing:0;text-transform:none;text-shadow:none;cursor:pointer}
-#start .cta:hover{color:#fff}
+#start .cta{appearance:none;background:none;box-shadow:none;border:0;border-radius:0;width:auto;margin:0;padding:calc(var(--u)*9) 0 calc(var(--u)*9) calc(var(--u)*30);color:var(--ink);font:400 calc(var(--u)*15)/1.2 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;text-align:left;cursor:pointer;display:flex;align-items:center;gap:calc(var(--u)*12);text-shadow:0 1px 10px rgba(30,36,42,.35)}
+#start .cta:hover,#start .cta:focus-visible{color:#fff}
 #start .cta.ghost{background:none;border:0}
-#start #cont:not([hidden]),#start #cont[hidden]+#go,#start #goYes{order:-2;display:flex;align-items:center;gap:10px;height:52px;margin-bottom:18px;padding:0 30px;border-radius:12px;background:#f4f4f4;color:#111;font-weight:500;font-size:16px}
-#start #cont:not([hidden])::after,#start #cont[hidden]+#go::after,#start #goYes::after{content:"";width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23111' stroke-width='1.6'%3E%3Cpath d='M4 10L10 4M5 4h5v5'/%3E%3C/svg%3E") center/contain no-repeat}
-#start .cta:active{transform:scale(.97)}
-#start .musicBtn{position:static;width:auto;height:auto;border:0;border-radius:0;background:none;color:#bdbdbd;font:400 16px/1.5 inherit;padding:12px 4px}
-#start #menuScenes,#start #menuConfirm{width:min(320px,90vw);gap:6px;align-items:stretch;text-align:center}
-#start #menuConfirm #goYes{align-self:center}
-#start .confirm{font:500 20px 'Instrument Sans',Inter,var(--font);letter-spacing:-.01em;text-transform:none;color:#f2f2f2;text-align:center}
-#start .confirm small{font:400 13px 'Instrument Sans',Inter,var(--font);color:#9a9a9a}
-#start #sceneList{max-height:46vh !important;gap:0 !important;-webkit-mask-image:linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent)}
-#start #sceneList .cta{font-size:14px !important;padding:12px 8px !important;border-bottom:1px solid rgba(255,255,255,.08) !important;width:100%}
-#start .note{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 0;font:400 12px 'Instrument Sans',Inter,var(--font);color:#8a8a8a}
+#start #cont:not([hidden]),#start #cont[hidden]+#go,#start #goYes{padding-left:0;color:#fff}
+#start #cont:not([hidden])::before,#start #cont[hidden]+#go::before,#start #goYes::before{content:"";width:calc(var(--u)*18);height:2px;background:#fff;flex:none}
+#start .cta:active{transform:scale(.98)}
+#start .musicBtn{position:fixed;top:auto;left:auto;right:28px;bottom:30px;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:400 16px/1 inherit;padding:0;display:flex;align-items:center;justify-content:center;z-index:6}
+#start .note{position:fixed;right:86px;bottom:30px;height:44px;display:flex;align-items:center;gap:7px;margin:0;font:400 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.05em;color:var(--ink);z-index:6}
 #start .note svg{width:14px;height:14px;flex:none}
-/* na šírku: návrh „Počítač“ */
+#start .note .wide{display:none}
+#start #menuScenes,#start #menuConfirm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,88vw);gap:6px;align-items:stretch;padding:20px 18px;background:rgba(40,46,52,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#start #menuScenes[hidden],#start #menuConfirm[hidden]{display:none}
+#start #menuScenes .cta,#start #menuConfirm .cta{padding:10px 4px;font-size:14px}
+#start #goYes::before{width:16px}
+#start .confirm{font:500 17px/1.3 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+#start .confirm small{display:block;margin-top:6px;font:400 12px/1.5 'IBM Plex Mono',ui-monospace,monospace;text-transform:none;letter-spacing:0;color:rgba(227,244,251,.8)}
+#start #sceneList{max-height:46vh !important;gap:0 !important}
+#start #sceneList .cta{font-size:13px !important;padding:11px 4px !important;border-bottom:1px solid rgba(227,244,251,.15) !important;width:100%}
+/* na šírku: návrh „Duch v hmle – počítač“ (1280×800) */
 @media (min-aspect-ratio:4/3){
-  #start .art .layers{display:none}
-  #start{background:#141414}
-  #start .art .full{display:block;right:0;left:auto;top:50%;height:min(100vh,calc(100vw / 1.5));width:auto;transform:translateY(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 25%),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
-  #start .title{left:96px;right:auto;top:190px;width:460px;align-items:flex-start;text-align:left;gap:18px}
-  #start .card .k{position:fixed;top:54px;left:96px;font-size:12px;font-weight:400;letter-spacing:.3em;line-height:1}
-  #start .card h1{font-size:84px;line-height:.98;letter-spacing:-.025em}
-  #start .tag{margin:0;font-size:18px;line-height:1.5;max-width:none}
-  #start .tag .narrow{display:none}#start .tag .wide{display:inline}
-  #start .bottom{left:96px;right:auto;bottom:auto;top:calc(190px + 82px + 18px + 54px + 36px);align-items:flex-start}
-  #start #menuMain{justify-content:flex-start;align-items:center;flex-wrap:nowrap}
-  #start #menuMain::before{display:none}
-  #start #menuMain .cta{font-size:16px;padding:12px 0}
-  #start #cont:not([hidden]),#start #cont[hidden]+#go{padding:0 30px !important;margin-bottom:0}
-  #start #menuScenes,#start #menuConfirm{width:360px}
-  #start #menuMain .musicBtn{position:fixed;top:40px;right:96px;width:44px;height:44px;border:1px solid #3a3a3a;border-radius:22px;padding:0;display:flex;align-items:center;justify-content:center}
-  #start .note{position:fixed;top:40px;right:164px;height:44px;margin:0;font-size:14px;color:#9a9a9a}
+  #start{--u:min(calc(100dvh / 800),calc(100vw / 1100));background:linear-gradient(180deg,#949ca2 0%,#868e94 50%,#4f5459 100%)}
+  #start .art{width:calc(var(--u)*1280);height:calc(var(--u)*800);margin-left:calc(var(--u)*-640)}
+  #start .art .ph{left:calc(var(--u)*560);top:0;width:calc(var(--u)*533);height:calc(var(--u)*800);-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
+  #start .art .aim{left:calc(var(--u)*886);top:calc(var(--u)*366);width:calc(var(--u)*56);height:calc(var(--u)*56)}
+  #start .art .eva,#start .art .pripad{display:none}
+  #start .title{position:absolute;left:calc(50% - var(--u)*640 + var(--u)*72);top:calc(var(--u)*56);width:auto;height:auto;overflow:visible;clip-path:none}
+  #start .card h1{margin:0;font:500 calc(var(--u)*44)/1.1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);white-space:normal;text-shadow:none}
+  #start .tag{position:absolute;left:0;top:calc(var(--u)*180);margin:0;display:flex;flex-direction:column;gap:calc(var(--u)*10);max-width:none;color:var(--ink);white-space:nowrap}
+  #start .tag .t1{font-size:calc(var(--u)*15);letter-spacing:.04em}
+  #start .tag b{font-size:calc(var(--u)*116);line-height:.92;font-weight:500;letter-spacing:-.02em}
+  #start .tag .t2{font-size:calc(var(--u)*26);line-height:1.2}
+  #start .bottom{left:calc(50% - var(--u)*640 + var(--u)*72);top:calc(var(--u)*540)}
+  #start .cta{font-size:calc(var(--u)*17);padding:calc(var(--u)*10) 0 calc(var(--u)*10) calc(var(--u)*36);gap:calc(var(--u)*14)}
+  #start #cont:not([hidden])::before,#start #cont[hidden]+#go::before{width:calc(var(--u)*22)}
+  #start .deco.tr{right:72px;top:72px}#start .deco.tr i{width:30px}
+  #start .deco.bl{left:72px;bottom:56px;gap:12px}
+  #start .deco.bl i:nth-child(1){width:16px}#start .deco.bl i:nth-child(3){width:70px}#start .deco.bl i:nth-child(4){width:32px}
+  #start .musicBtn{right:72px;bottom:42px}
+  #start .note{right:134px;bottom:42px;font-size:12px;gap:8px}
+  #start .note .wide{display:inline}#start .note .narrow{display:none}
 }
 #warn{display:none;margin-top:12px;font-size:13px;color:#ffb08a}
 .summary{text-align:left;margin:4px 0 22px;display:flex;flex-direction:column;gap:8px}
@@ -253,12 +254,13 @@ body.inmenu #subs,body.inmenu #orb,body.inmenu #who{opacity:0 !important;pointer
 </div>
 
 <div id="start">
-  <div class="art"><img class="full" src="s/menu_odznak.jpg" alt=""><div class="layers"><img class="photo" src="s/menu_odznak.jpg" alt=""></div></div>
+  <div class="art" aria-hidden="true"><div class="ph"></div><svg class="aim" viewBox="0 0 46 46" fill="none" stroke="#e3f4fb" stroke-width="2.5"><path d="M1 14V1H14 M32 1H45V14 M45 32V45H32 M14 45H1V32"/></svg><div class="pripad">Prípad</div><div class="eva">E<br>V<br>A</div></div>
+  <div class="deco tr" aria-hidden="true"><i></i></div>
+  <div class="deco bl" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="card">
     <div class="title">
-      <div class="k">AUDIO DETEKTÍVKA</div>
-      <h1>Prípad Eva</h1>
-      <p class="tag">Najlepšia kamarátka ti volá o&nbsp;1:47. <span class="narrow">Čo si ochotná stratiť?</span><span class="wide">Čo všetko si ochotná spraviť?</span></p>
+      <h1>Prípad<br>Eva</h1>
+      <p class="tag"><span class="t1">Najlepšia kamarátka ti volá o</span> <b>1:47</b> <span class="t2">Čo si ochotná stratiť?</span></p>
     </div>
     <div class="bottom">
     <div class="menu" id="menuMain">
@@ -277,7 +279,7 @@ body.inmenu #subs,body.inmenu #orb,body.inmenu #who{opacity:0 !important;pointer
       <button class="cta" id="goYes">Áno, začať odznova</button>
       <button class="cta ghost" id="goNo">Zrušiť</button>
     </div>
-    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>Hraj so slúchadlami</div>
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="17" y="14" width="4" height="7" rx="1"/></svg><span class="narrow">Slúchadlá</span><span class="wide">Hraj so slúchadlami</span></div>
     <div id="warn"></div>
     </div>
   </div>
