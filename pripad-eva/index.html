@@ -7,7 +7,7 @@
 <title>Prípad Eva</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#05060a; --fg:rgba(255,255,255,.94); --fg2:rgba(255,255,255,.62); --fg3:rgba(255,255,255,.38);
@@ -140,68 +140,67 @@ body.inmenu #subs,body.inmenu #orb,body.inmenu #who{opacity:0 !important;pointer
 #pauseMenu{z-index:7;background:rgba(5,7,13,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
 
-/* ---------- hlavné menu „Duch v hmle“ (podľa návrhu na plátne) ---------- */
-/* 1 jednotka návrhu = --u; mobil: návrh 390×844, počítač: návrh 1280×800 */
-#start{--u:min(calc(100dvh / 844),calc(100vw / 360));--ink:#e3f4fb;padding:0;overflow:hidden;color:var(--ink);font-family:'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;
-  background:linear-gradient(180deg,#8a9298 0%,#7f878e 50%,#4d5257 100%)}
+/* ---------- hlavné menu „Nikol a stopy“ (podľa návrhu na plátne) ---------- */
+/* 1 jednotka návrhu = --u; obraz Nikol + polaroidy je javisko 390×844 */
+#start{--u:min(calc(100dvh / 844),calc(100vw / 360));--ink:#ffffff;--dark:#1c1c1c;padding:0;overflow:hidden;color:var(--ink);font-family:'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;background:#f3f3f3}
 #start .art{position:absolute;top:0;left:50%;width:calc(var(--u)*390);height:calc(var(--u)*844);margin-left:calc(var(--u)*-195);z-index:0;pointer-events:none;transition:opacity .4s ease}
-#start .art .ph{position:absolute;left:calc(var(--u)*-123);top:calc(var(--u)*-2);width:calc(var(--u)*563);height:calc(var(--u)*846);background:url(s/menu_duch.jpg) center/cover no-repeat}
-#start .art .aim{position:absolute;left:calc(var(--u)*247);top:calc(var(--u)*323);width:calc(var(--u)*46);height:calc(var(--u)*46)}
-#start .art .eva{position:absolute;left:calc(var(--u)*42);top:calc(var(--u)*136);font-size:calc(var(--u)*116);line-height:1;font-weight:400}
-#start .art .pripad{position:absolute;left:calc(var(--u)*49);top:calc(var(--u)*118);font-size:calc(var(--u)*19);line-height:1;font-weight:500;letter-spacing:.42em;white-space:nowrap}
-#start .deco{position:absolute;z-index:4;pointer-events:none}
-#start .deco i{display:block;height:2px;background:var(--ink)}
-#start .deco.tr{right:28px;top:56px}#start .deco.tr i{width:22px}
-#start .deco.bl{left:28px;bottom:44px;display:flex;gap:10px;align-items:center}
-#start .deco.bl i:nth-child(1){width:14px}#start .deco.bl i:nth-child(2){width:3px}#start .deco.bl i:nth-child(3){width:56px}#start .deco.bl i:nth-child(4){width:26px}
+#start .art .ph{position:absolute;left:calc(var(--u)*-42);top:0;width:calc(var(--u)*475);height:calc(var(--u)*844);background:url(s/menu_nikol.jpg) center/cover no-repeat}
+#start .art .fx{position:absolute;display:block;height:auto}
+#start .art .clock{left:calc(var(--u)*56);top:calc(var(--u)*247);width:calc(var(--u)*62);border-radius:3px;box-shadow:0 0 14px rgba(255,40,30,.45)}
+#start .art .phone{left:calc(var(--u)*244);top:calc(var(--u)*392);width:calc(var(--u)*33);border-radius:5px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#start .art .wave{left:calc(var(--u)*342);top:calc(var(--u)*378);width:calc(var(--u)*44)}
+#start .art .print{left:calc(var(--u)*313);top:calc(var(--u)*506);width:calc(var(--u)*18)}
+#start .pol{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));background:#fff;padding:calc(var(--u)*3) calc(var(--u)*3) 0;box-shadow:0 3px 10px rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center}
+#start .pol .im{display:block;width:calc(var(--u)*var(--w,40));height:calc(var(--u)*var(--h,40));object-fit:cover}
+#start .pol .q{display:flex;align-items:center;justify-content:center;background:#111214;color:#e9e9e9;font:500 calc(var(--u)*18)/1 'IBM Plex Mono',monospace}
+#start .pol .lb{font:700 calc(var(--u)*6.5)/calc(var(--u)*12) Inter,'Instrument Sans',sans-serif;letter-spacing:.04em;color:#111;white-space:nowrap}
+#start .pol.off .lb{color:#9a9a9a}
+#start .pol .marek{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(160deg,#3a3036,#1d1b1d);color:#fff;font:400 calc(var(--u)*7)/1 'IBM Plex Mono',monospace;text-transform:none}
+#start .pol .marek svg{width:calc(var(--u)*12);height:auto}
+#start .pol.new{animation:polNew 1.6s ease-out both}
+@keyframes polNew{0%{transform:scale(1.25);box-shadow:0 0 0 0 rgba(255,255,255,0),0 3px 10px rgba(0,0,0,.22)}40%{transform:scale(1);box-shadow:0 0 0 6px rgba(255,255,255,.9),0 3px 18px rgba(0,0,0,.3)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0),0 3px 10px rgba(0,0,0,.22)}}
+@media (prefers-reduced-motion:reduce){#start .pol.new{animation:none}}
 #start:has(#menuScenes:not([hidden])) .art,#start:has(#menuConfirm:not([hidden])) .art{opacity:.25}
 #start .card{z-index:5;position:relative;width:100%;height:100%;max-height:100%;border-radius:0;padding:0;background:none !important;border:0 !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;text-align:left}
-/* mobil: nadpis kreslí .art (PRÍPAD + zvislé EVA), textový nadpis ostáva len pre čítačky */
-#start .title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#start .bottom{position:absolute;left:max(28px,calc(50% - var(--u)*195 + var(--u)*28));top:calc(var(--u)*612);display:block}
-#start .menu{margin:0;width:auto;align-items:flex-start;gap:calc(var(--u)*4)}
+#start .title{position:absolute;left:max(22px,calc(50% - var(--u)*195 + var(--u)*22));top:calc(var(--u)*46);color:var(--dark)}
+#start .card h1{margin:0;display:flex;flex-direction:column;gap:calc(var(--u)*5);font:500 calc(var(--u)*54)/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--dark);text-shadow:none;white-space:nowrap}
+#start .card h1 .p1{font-size:calc(var(--u)*13);letter-spacing:.42em;padding-left:2px}
+#start .tag{display:none}
+#start .bottom{position:absolute;left:max(28px,calc(50% - var(--u)*195 + var(--u)*28));top:calc(var(--u)*668);display:block}
+#start .menu{margin:0;width:auto;align-items:flex-start;gap:calc(var(--u)*2)}
 #start #menuMain{display:flex;flex-direction:column}
 #start #menuMain[hidden]{display:none}
-#start .cta{appearance:none;background:none;box-shadow:none;border:0;border-radius:0;width:auto;margin:0;padding:calc(var(--u)*9) 0 calc(var(--u)*9) calc(var(--u)*30);color:var(--ink);font:400 calc(var(--u)*15)/1.2 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;text-align:left;cursor:pointer;display:flex;align-items:center;gap:calc(var(--u)*12);text-shadow:0 1px 10px rgba(30,36,42,.35)}
+#start .cta{appearance:none;background:none;box-shadow:none;border:0;border-radius:0;width:auto;margin:0;padding:calc(var(--u)*9) 0 calc(var(--u)*9) calc(var(--u)*30);color:#cfcfcf;font:400 calc(var(--u)*15)/1.2 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;text-align:left;cursor:pointer;display:flex;align-items:center;gap:calc(var(--u)*12)}
 #start .cta:hover,#start .cta:focus-visible{color:#fff}
 #start .cta.ghost{background:none;border:0}
+#start .cta[hidden]{display:none}
 #start #cont:not([hidden]),#start #cont[hidden]+#go,#start #goYes{padding-left:0;color:#fff}
-#start #cont:not([hidden])::before,#start #cont[hidden]+#go::before,#start #goYes::before{content:"";width:calc(var(--u)*18);height:2px;background:#fff;flex:none}
+#start #cont:not([hidden])::before,#start #cont[hidden]+#go::before,#start #goYes::before{content:"";width:calc(var(--u)*18);height:2px;background:currentColor;flex:none}
 #start .cta:active{transform:scale(.98)}
-#start .musicBtn{position:fixed;top:auto;left:auto;right:28px;bottom:30px;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:400 16px/1 inherit;padding:0;display:flex;align-items:center;justify-content:center;z-index:6}
-#start .note{position:fixed;right:86px;bottom:30px;height:44px;display:flex;align-items:center;gap:7px;margin:0;font:400 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.05em;color:var(--ink);z-index:6}
-#start .note svg{width:14px;height:14px;flex:none}
-#start .note .wide{display:none}
-#start #menuScenes,#start #menuConfirm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,88vw);gap:6px;align-items:stretch;padding:20px 18px;background:rgba(40,46,52,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#start .musicBtn{position:fixed;top:auto;left:auto;right:28px;bottom:30px;width:44px;height:44px;border:1.5px solid #cfcfcf;border-radius:0;background:none;color:#e8e8e8;font:400 16px/1 inherit;padding:0;display:flex;align-items:center;justify-content:center;z-index:6}
+#start .note{display:none}
+#start #menuScenes,#start #menuConfirm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,88vw);gap:6px;align-items:stretch;padding:20px 18px;background:rgba(20,20,22,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #start #menuScenes[hidden],#start #menuConfirm[hidden]{display:none}
-#start #menuScenes .cta,#start #menuConfirm .cta{padding:10px 4px;font-size:14px}
+#start #menuScenes .cta,#start #menuConfirm .cta{padding:10px 4px;font-size:14px;color:#e8e8e8}
 #start #goYes::before{width:16px}
-#start .confirm{font:500 17px/1.3 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
-#start .confirm small{display:block;margin-top:6px;font:400 12px/1.5 'IBM Plex Mono',ui-monospace,monospace;text-transform:none;letter-spacing:0;color:rgba(227,244,251,.8)}
+#start .confirm{font:500 17px/1.3 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:#fff;margin-bottom:8px}
+#start .confirm small{display:block;margin-top:6px;font:400 12px/1.5 'IBM Plex Mono',ui-monospace,monospace;text-transform:none;letter-spacing:0;color:rgba(255,255,255,.75)}
 #start #sceneList{max-height:46vh !important;gap:0 !important}
-#start #sceneList .cta{font-size:13px !important;padding:11px 4px !important;border-bottom:1px solid rgba(227,244,251,.15) !important;width:100%}
-/* na šírku: návrh „Duch v hmle – počítač“ (1280×800) */
+#start #sceneList .cta{font-size:13px !important;padding:11px 4px !important;border-bottom:1px solid rgba(255,255,255,.12) !important;width:100%}
+/* na šírku: Nikol vpravo, text a menu vľavo na bielom */
 @media (min-aspect-ratio:4/3){
-  #start{--u:min(calc(100dvh / 800),calc(100vw / 1100));background:linear-gradient(180deg,#949ca2 0%,#868e94 50%,#4f5459 100%)}
-  #start .art{width:calc(var(--u)*1280);height:calc(var(--u)*800);margin-left:calc(var(--u)*-640)}
-  #start .art .ph{left:calc(var(--u)*560);top:0;width:calc(var(--u)*533);height:calc(var(--u)*800);-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
-  #start .art .aim{left:calc(var(--u)*886);top:calc(var(--u)*366);width:calc(var(--u)*56);height:calc(var(--u)*56)}
-  #start .art .eva,#start .art .pripad{display:none}
-  #start .title{position:absolute;left:calc(50% - var(--u)*640 + var(--u)*72);top:calc(var(--u)*56);width:auto;height:auto;overflow:visible;clip-path:none}
-  #start .card h1{margin:0;font:500 calc(var(--u)*44)/1.1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);white-space:normal;text-shadow:none}
-  #start .tag{position:absolute;left:0;top:calc(var(--u)*180);margin:0;display:flex;flex-direction:column;gap:calc(var(--u)*10);max-width:none;color:var(--ink);white-space:nowrap}
-  #start .tag .t1{font-size:calc(var(--u)*15);letter-spacing:.04em}
-  #start .tag b{font-size:calc(var(--u)*116);line-height:.92;font-weight:500;letter-spacing:-.02em}
-  #start .tag .t2{font-size:calc(var(--u)*26);line-height:1.2}
-  #start .bottom{left:calc(50% - var(--u)*640 + var(--u)*72);top:calc(var(--u)*540)}
-  #start .cta{font-size:calc(var(--u)*17);padding:calc(var(--u)*10) 0 calc(var(--u)*10) calc(var(--u)*36);gap:calc(var(--u)*14)}
-  #start #cont:not([hidden])::before,#start #cont[hidden]+#go::before{width:calc(var(--u)*22)}
-  #start .deco.tr{right:72px;top:72px}#start .deco.tr i{width:30px}
-  #start .deco.bl{left:72px;bottom:56px;gap:12px}
-  #start .deco.bl i:nth-child(1){width:16px}#start .deco.bl i:nth-child(3){width:70px}#start .deco.bl i:nth-child(4){width:32px}
-  #start .musicBtn{right:72px;bottom:42px}
-  #start .note{right:134px;bottom:42px;font-size:12px;gap:8px}
-  #start .note .wide{display:inline}#start .note .narrow{display:none}
+  #start{--u:calc(100dvh / 844)}
+  #start .art{left:62%}
+  #start .title{left:max(48px,8vw);top:calc(var(--u)*120)}
+  #start .card h1{font-size:calc(var(--u)*92)}
+  #start .card h1 .p1{font-size:calc(var(--u)*20)}
+  #start .tag{display:block;margin:calc(var(--u)*28) 0 0;font:400 calc(var(--u)*15)/1.6 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.04em;color:#3a3a3a;max-width:none}
+  #start .tag .t2{display:block}
+  #start .bottom{left:max(48px,8vw);top:calc(var(--u)*520)}
+  #start .cta{color:#5a5a5a;font-size:calc(var(--u)*17)}
+  #start .cta:hover,#start .cta:focus-visible{color:var(--dark)}
+  #start #cont:not([hidden]),#start #cont[hidden]+#go{color:var(--dark)}
+  #start .musicBtn{border-color:#9a9a9a;color:#3a3a3a;right:48px;bottom:40px}
 }
 #warn{display:none;margin-top:12px;font-size:13px;color:#ffb08a}
 .summary{text-align:left;margin:4px 0 22px;display:flex;flex-direction:column;gap:8px}
@@ -254,12 +253,15 @@ body.inmenu #subs,body.inmenu #orb,body.inmenu #who{opacity:0 !important;pointer
 </div>
 
 <div id="start">
-  <div class="art" aria-hidden="true"><div class="ph"></div><svg class="aim" viewBox="0 0 46 46" fill="none" stroke="#e3f4fb" stroke-width="2.5"><path d="M1 14V1H14 M32 1H45V14 M45 32V45H32 M14 45H1V32"/></svg><div class="pripad">Prípad</div><div class="eva">E<br>V<br>A</div></div>
-  <div class="deco tr" aria-hidden="true"><i></i></div>
-  <div class="deco bl" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="art" aria-hidden="true"><div class="ph"></div>
+    <img class="fx clock" src="s/menu_p_hodiny.jpg" alt=""><img class="fx phone" src="s/menu_p_mobil.jpg" alt="">
+    <svg class="fx wave" viewBox="0 0 44 22" fill="none" stroke="#6a6a6a" stroke-width="1.6" stroke-linecap="round"><path d="M2 11V11 M6 8V14 M10 5V17 M14 9V13 M18 2V20 M22 6V16 M26 9V13 M30 4V18 M34 8V14 M38 10V12 M42 11V11"/></svg>
+    <svg class="fx print" viewBox="0 0 18 24" fill="none" stroke="#8d8d8d" stroke-width="1"><path d="M9 2C4.6 2 2 5.5 2 10v4c0 4 2.4 8 7 8s7-4 7-8v-4c0-4.5-2.6-8-7-8z M9 5c-2.8 0-4.5 2.4-4.5 5.5v3.5c0 3 1.6 5.6 4.5 5.6s4.5-2.6 4.5-5.6v-3.5C13.5 7.4 11.8 5 9 5z M9 8c-1.4 0-2 1.3-2 2.8v3.4c0 1.6.7 2.9 2 2.9s2-1.3 2-2.9v-3.4C11 9.3 10.4 8 9 8z"/></svg>
+    <div id="clues"></div>
+  </div>
   <div class="card">
     <div class="title">
-      <h1>Prípad<br>Eva</h1>
+      <h1><span class="p1">Prípad</span><span class="p2">Eva</span></h1>
       <p class="tag"><span class="t1">Najlepšia kamarátka ti volá o</span> <b>1:47</b> <span class="t2">Čo si ochotná stratiť?</span></p>
     </div>
     <div class="bottom">
@@ -787,9 +789,9 @@ async function exec(s){ switch(s.t){
   case 'sfx': SFX[s.name](); return 'done';
   case 'amb': setScene(s.scene); visualScene(s.scene); return 'done';
   case 'wait': lastSayRole=null; clearSub(); if(s.ms>1500) window.Ball&&Ball.setRole('idle'); await sleepI(s.ms); return 'done';
-  case 'chapter': showChapter(s.k,s.text); return 'done';
+  case 'chapter': markDone(CHAPTERS.indexOf(s.text)); showChapter(s.k,s.text); return 'done';
   case 'choice': return runChoice(s);
-  case 'end': ip=Q.length; clearSave(); showEnd(); return 'end'; } }
+  case 'end': ip=Q.length; markDone(CHAPTERS.length); clearSave(); showEnd(); return 'end'; } }
 let looping=false, jumped=false;
 async function play(){ looping=true; while(ip<Q.length){ await untilPlaying(); const my=ip, s=Q[ip]; const r=await exec(s); if(jumped){ jumped=false; continue; } if(r==='end') break;
     if(paused && ip===my && ['say','wait','dlg','play'].includes(s.t)) continue; if(ip===my) ip++; updateProgress(); saveProgress(); } looping=false; }
@@ -847,7 +849,46 @@ function loadSave(){ try{ const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'nu
 function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
 try{ if(localStorage.getItem('pripadEva.subs')==='0'){ subsOn=false; subs.classList.add('hide'); $('#pSubs').textContent='Titulky: vypnuté'; } }catch(e){}
 let gameActive=false;
-function refreshMenu(){ const has=gameActive||!!loadSave(); $('#cont').hidden=!has; $('#go').classList.toggle('ghost',has); $('#menuMain').hidden=false; $('#menuConfirm').hidden=true; const ms=$('#menuScenes'); if(ms) ms.hidden=true; }
+
+// ---------- stopy v menu: polaroid sa odkryje po dohraní svojej kapitoly ----------
+const DONE_KEY='pripadEva.done';
+const CLUES=[
+  {ch:1,label:'Tobiáš',img:'s/menu_p_tobias.jpg',x:217,y:214},
+  {ch:2,label:'Obálka',img:'s/menu_p_obalka.jpg',x:107,y:400},
+  {ch:3,label:'Kľúče',kind:'keys',x:12,y:318},
+  {ch:4,label:'Marek',kind:'marek',x:54,y:478},
+  {ch:5,label:'Prístav',img:'s/menu_p_pristav.jpg',x:334,y:446},
+  {ch:6,label:'Benzínka',img:'s/menu_p_benzinka.jpg',x:312,y:262},
+  {ch:7,label:'Starý mlyn',img:'s/menu_p_mlyn.jpg',x:134,y:294},
+  {ch:8,label:'Nahrávka',img:'s/menu_p_nahravka.jpg',x:192,y:476,w:46,h:26}
+];
+const CHAPTERS=SCRIPT.filter(x=>x.t==='chapter').map(x=>x.text);
+function getDone(){ try{ return +localStorage.getItem(DONE_KEY)||0; }catch(e){ return 0; } }
+function markDone(n){ try{ if(n>getDone()) localStorage.setItem(DONE_KEY,String(n)); }catch(e){} }
+function resetDone(){ try{ localStorage.removeItem(DONE_KEY); localStorage.removeItem(DONE_KEY+'.seen'); }catch(e){} }
+let cluesSeen=0; try{ cluesSeen=+localStorage.getItem(DONE_KEY+'.seen')||0; }catch(e){}
+function renderClues(){
+  const box=document.getElementById('clues'); if(!box) return;
+  const done=getDone(); box.textContent='';
+  const KEYS='<svg class="im" viewBox="0 0 40 40" style="background:#2b2e31"><circle cx="15" cy="16" r="6" fill="none" stroke="#c9ccce" stroke-width="2.2"/><path d="M19.5 20 L30 30.5 M26 26.5 L29 23.5 M28.5 29 L31 26.5" stroke="#c9ccce" stroke-width="2.2" stroke-linecap="round"/><circle cx="27" cy="12" r="2.5" fill="#b08a4a"/><path d="M20 15 L25 12.5" stroke="#c9ccce" stroke-width="1.2"/></svg>';
+  const HEART='<svg viewBox="0 0 24 22"><path d="M12 21 L3 12 A5.5 5.5 0 0 1 12 4 A5.5 5.5 0 0 1 21 12 Z" fill="#ff5a6e"/></svg>';
+  for(const c of CLUES){
+    const open=c.ch<=done, el=document.createElement('div');
+    el.className='pol'+(open?'':' off')+(open&&c.ch>cluesSeen?' new':'');
+    el.style.setProperty('--x',c.x); el.style.setProperty('--y',c.y);
+    if(c.w) el.style.setProperty('--w',c.w); if(c.h) el.style.setProperty('--h',c.h);
+    let face;
+    if(!open) face='<div class="im q">?</div>';
+    else if(c.kind==='keys') face=KEYS;
+    else if(c.kind==='marek') face='<div class="im marek">'+HEART+'<span>180 cm</span></div>';
+    else face='<img class="im" src="'+c.img+'" alt="">';
+    el.innerHTML=face+'<span class="lb">'+(open?c.label:'Kapitola '+c.ch)+'</span>';
+    box.appendChild(el);
+  }
+  cluesSeen=Math.max(cluesSeen,done); try{ localStorage.setItem(DONE_KEY+'.seen',String(cluesSeen)); }catch(e){}
+}
+function seedDone(){ const sv=loadSave(); if(!sv) return; for(let j=Math.min(sv.ip,sv.Q.length-1);j>=0;j--) if(sv.Q[j]&&sv.Q[j].t==='chapter'){ markDone(CHAPTERS.indexOf(sv.Q[j].text)); break; } }
+function refreshMenu(){ renderClues(); const has=gameActive||!!loadSave(); $('#cont').hidden=!has; $('#go').classList.toggle('ghost',has); $('#menuMain').hidden=false; $('#menuConfirm').hidden=true; const ms=$('#menuScenes'); if(ms) ms.hidden=true; }
 async function ensureAudio(btn,label){
   try{ speechSynthesis.cancel(); const w=new SpeechSynthesisUtterance(' '); w.volume=0; speechSynthesis.speak(w); }catch(e){}
   if(!ctx){ initAudio(); buildVoiceChain(); startDucking(voiceLevel); } else ctx.resume();
@@ -860,7 +901,7 @@ async function resumeGame(){ menuMusicOff(700); if(!$('#pauseMenu').classList.co
 async function toMenu(){ saveProgress(); await hideCard($('#pauseMenu')); $('#topbar').classList.remove('on'); clearSub(); refreshMenu(); document.body.classList.add('inmenu'); $('#start').classList.remove('hidden'); materialize($('#start .card')); }
 async function newGame(){
   menuMusicOff(1200);
-  await ensureAudio($('#goYes').offsetParent?$('#goYes'):$('#go'), 'Nová hra'); clearSave();
+  await ensureAudio($('#goYes').offsetParent?$('#goYes'):$('#go'), 'Nová hra'); clearSave(); resetDone();
   await hideCard($('#start')); $('#topbar').classList.add('on'); $('#end').classList.add('hidden');
   for(const k in state) delete state[k];
   if(gameActive&&looping){ restart(); if(paused){ /* restart() resumes */ } return; }
@@ -907,8 +948,8 @@ $('#pResume').addEventListener('click',resumeGame);
 $('#musicBtn').addEventListener('click',e=>{ e.stopPropagation(); toggleMusic(); });
 $('#pMusic').addEventListener('click',toggleMusic); syncMusicUI();
 $('#pMenu').addEventListener('click',toMenu);
-$('#again').addEventListener('click',async()=>{ menuMusicOff(1000); clearSave(); await hideCard($('#end')); $('#topbar').classList.add('on'); gameActive=true; for(const k in state) delete state[k]; Q=SCRIPT.slice(); ip=0; floor=0; setPausedUI(false); updateProgress(); await play(); });
-document.body.classList.add('inmenu'); refreshMenu(); menuMusicOn();
+$('#again').addEventListener('click',async()=>{ menuMusicOff(1000); clearSave(); resetDone(); await hideCard($('#end')); $('#topbar').classList.add('on'); gameActive=true; for(const k in state) delete state[k]; Q=SCRIPT.slice(); ip=0; floor=0; setPausedUI(false); updateProgress(); await play(); });
+document.body.classList.add('inmenu'); seedDone(); refreshMenu(); menuMusicOn();
 visualScene('car'); rainOn=true; materialize($('#start .card'));
 </script>
 </body>
