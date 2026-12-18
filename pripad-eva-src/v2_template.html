@@ -187,20 +187,27 @@ body.inmenu #subs,body.inmenu #orb,body.inmenu #who{opacity:0 !important;pointer
 #start .confirm small{display:block;margin-top:6px;font:400 12px/1.5 'IBM Plex Mono',ui-monospace,monospace;text-transform:none;letter-spacing:0;color:rgba(255,255,255,.75)}
 #start #sceneList{max-height:46vh !important;gap:0 !important}
 #start #sceneList .cta{font-size:13px !important;padding:11px 4px !important;border-bottom:1px solid rgba(255,255,255,.12) !important;width:100%}
-/* na šírku: Nikol vpravo, text a menu vľavo na bielom */
+/* na šírku: Nikol v strede, stopy rozhádzané okolo hlavy, menu ako lišta dole (javisko 1280×720) */
 @media (min-aspect-ratio:4/3){
-  #start{--u:calc(100dvh / 844)}
-  #start .art{left:62%}
-  #start .title{left:max(48px,8vw);top:calc(var(--u)*120)}
-  #start .card h1{font-size:calc(var(--u)*92)}
-  #start .card h1 .p1{font-size:calc(var(--u)*20)}
-  #start .tag{display:block;margin:calc(var(--u)*28) 0 0;font:400 calc(var(--u)*15)/1.6 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.04em;color:#3a3a3a;max-width:none}
-  #start .tag .t2{display:block}
-  #start .bottom{left:max(48px,8vw);top:calc(var(--u)*520)}
-  #start .cta{color:#5a5a5a;font-size:calc(var(--u)*17)}
+  #start{--u:min(calc(100dvh / 720),calc(100vw / 1280));--k:1.55}
+  #start .art{width:calc(var(--u)*1280);height:calc(var(--u)*720);margin-left:calc(var(--u)*-640);top:calc(50% - var(--u)*360)}
+  #start .art .ph{left:calc(var(--u)*437);width:calc(var(--u)*405);height:calc(var(--u)*720);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%);mask-composite:intersect}
+  #start .art .clock{left:calc(var(--u)*318);top:calc(var(--u)*176);width:calc(var(--u)*92)}
+  #start .art .wave{left:calc(var(--u)*1010);top:calc(var(--u)*246);width:calc(var(--u)*60)}
+  #start .art .print{left:calc(var(--u)*905);top:calc(var(--u)*470);width:calc(var(--u)*26)}
+  #start .pol{left:calc(var(--u)*var(--dx));top:calc(var(--u)*var(--dy));transform:scale(var(--k));transform-origin:0 0}
+  #start .pol.new{animation:none}
+  #start .title{left:48px;top:40px}
+  #start .card h1{font-size:46px}
+  #start .card h1 .p1{font-size:13px}
+  #start .tag{display:none}
+  #start .bottom{left:50%;top:auto;bottom:26px;transform:translateX(-50%)}
+  #start #menuMain{flex-direction:row;align-items:center;gap:6px;padding:8px 10px;border-radius:18px;background:rgba(255,255,255,.62);border:1px solid rgba(0,0,0,.08);box-shadow:0 10px 30px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  #start .cta{color:#5a5a5a;font-size:14px;padding:10px 14px;gap:10px}
   #start .cta:hover,#start .cta:focus-visible{color:var(--dark)}
-  #start #cont:not([hidden]),#start #cont[hidden]+#go{color:var(--dark)}
-  #start .musicBtn{border-color:#9a9a9a;color:#3a3a3a;right:48px;bottom:40px}
+  #start #cont:not([hidden]),#start #cont[hidden]+#go{color:var(--dark);padding-left:14px}
+  #start #cont:not([hidden])::before,#start #cont[hidden]+#go::before{width:16px}
+  #start .musicBtn{position:static;width:40px;height:40px;margin-left:6px;border:1px solid rgba(0,0,0,.25);color:#3a3a3a}
 }
 #warn{display:none;margin-top:12px;font-size:13px;color:#ffb08a}
 .summary{text-align:left;margin:4px 0 22px;display:flex;flex-direction:column;gap:8px}
@@ -254,7 +261,7 @@ body.inmenu #subs,body.inmenu #orb,body.inmenu #who{opacity:0 !important;pointer
 
 <div id="start">
   <div class="art" aria-hidden="true"><div class="ph"></div>
-    <img class="fx clock" src="s/menu_p_hodiny.jpg" alt=""><img class="fx phone" src="s/menu_p_mobil.jpg" alt="">
+    <img class="fx clock" src="s/menu_p_hodiny.jpg" alt="">
     <svg class="fx wave" viewBox="0 0 44 22" fill="none" stroke="#6a6a6a" stroke-width="1.6" stroke-linecap="round"><path d="M2 11V11 M6 8V14 M10 5V17 M14 9V13 M18 2V20 M22 6V16 M26 9V13 M30 4V18 M34 8V14 M38 10V12 M42 11V11"/></svg>
     <svg class="fx print" viewBox="0 0 18 24" fill="none" stroke="#8d8d8d" stroke-width="1"><path d="M9 2C4.6 2 2 5.5 2 10v4c0 4 2.4 8 7 8s7-4 7-8v-4c0-4.5-2.6-8-7-8z M9 5c-2.8 0-4.5 2.4-4.5 5.5v3.5c0 3 1.6 5.6 4.5 5.6s4.5-2.6 4.5-5.6v-3.5C13.5 7.4 11.8 5 9 5z M9 8c-1.4 0-2 1.3-2 2.8v3.4c0 1.6.7 2.9 2 2.9s2-1.3 2-2.9v-3.4C11 9.3 10.4 8 9 8z"/></svg>
     <div id="clues"></div>
@@ -682,14 +689,14 @@ let gameActive=false;
 // ---------- stopy v menu: polaroid sa odkryje po dohraní svojej kapitoly ----------
 const DONE_KEY='pripadEva.done';
 const CLUES=[
-  {ch:1,label:'Tobiáš',img:'s/menu_p_tobias.jpg',x:217,y:214},
-  {ch:2,label:'Obálka',img:'s/menu_p_obalka.jpg',x:107,y:400},
-  {ch:3,label:'Kľúče',kind:'keys',x:12,y:318},
-  {ch:4,label:'Marek',kind:'marek',x:54,y:478},
-  {ch:5,label:'Prístav',img:'s/menu_p_pristav.jpg',x:334,y:446},
-  {ch:6,label:'Benzínka',img:'s/menu_p_benzinka.jpg',x:312,y:262},
-  {ch:7,label:'Starý mlyn',img:'s/menu_p_mlyn.jpg',x:134,y:294},
-  {ch:8,label:'Nahrávka',img:'s/menu_p_nahravka.jpg',x:192,y:476,w:46,h:26}
+  // jedna charakteristická vec za každú kapitolu 1–7 (x,y mobil 390×844; dx,dy počítač 1280×720)
+  {ch:1,label:'Výjazd v daždi',kind:'radio',x:217,y:214,dx:470,dy:92},
+  {ch:2,label:'Obálka',img:'s/menu_p_obalka.jpg',x:107,y:400,dx:292,dy:300},
+  {ch:3,label:'Hovor o 1:47',img:'s/menu_p_mobil.jpg',x:244,y:384,w:30,h:44,dx:872,dy:236},
+  {ch:4,label:'Marek, 180 cm',kind:'marek',x:54,y:478,dx:405,dy:440},
+  {ch:5,label:'Prístav',img:'s/menu_p_pristav.jpg',x:334,y:446,dx:985,dy:330},
+  {ch:6,label:'Benzínka',img:'s/menu_p_benzinka.jpg',x:312,y:262,dx:838,dy:96},
+  {ch:7,label:'Starý mlyn',img:'s/menu_p_mlyn.jpg',x:134,y:294,dx:640,dy:118}
 ];
 const CHAPTERS=SCRIPT.filter(x=>x.t==='chapter').map(x=>x.text);
 function getDone(){ try{ return +localStorage.getItem(DONE_KEY)||0; }catch(e){ return 0; } }
@@ -701,15 +708,17 @@ function renderClues(){
   const done=getDone(); box.textContent='';
   const KEYS='<svg class="im" viewBox="0 0 40 40" style="background:#2b2e31"><circle cx="15" cy="16" r="6" fill="none" stroke="#c9ccce" stroke-width="2.2"/><path d="M19.5 20 L30 30.5 M26 26.5 L29 23.5 M28.5 29 L31 26.5" stroke="#c9ccce" stroke-width="2.2" stroke-linecap="round"/><circle cx="27" cy="12" r="2.5" fill="#b08a4a"/><path d="M20 15 L25 12.5" stroke="#c9ccce" stroke-width="1.2"/></svg>';
   const HEART='<svg viewBox="0 0 24 22"><path d="M12 21 L3 12 A5.5 5.5 0 0 1 12 4 A5.5 5.5 0 0 1 21 12 Z" fill="#ff5a6e"/></svg>';
+  const RADIO='<svg class="im" viewBox="0 0 40 40" style="background:linear-gradient(180deg,#3b4652,#1e242b)"><g stroke="#8fb3d9" stroke-width=".8" opacity=".55"><path d="M6 3l-2 6M15 2l-2 6M33 4l-2 6M28 12l-2 6M8 20l-2 6"/></g><path d="M24 9V3" stroke="#d6d9dc" stroke-width="2" stroke-linecap="round"/><rect x="14" y="9" width="14" height="25" rx="2.5" fill="#15181b" stroke="#d6d9dc" stroke-width="1.4"/><rect x="17" y="12" width="8" height="5" rx="1" fill="#7fd4a0"/><path d="M17 21h8M17 24h8M17 27h8" stroke="#9aa0a6" stroke-width="1.2"/><circle cx="30" cy="14" r="1.2" fill="#e2564b"/></svg>';
   for(const c of CLUES){
     const open=c.ch<=done, el=document.createElement('div');
     el.className='pol'+(open?'':' off')+(open&&c.ch>cluesSeen?' new':'');
-    el.style.setProperty('--x',c.x); el.style.setProperty('--y',c.y);
+    el.style.setProperty('--x',c.x); el.style.setProperty('--y',c.y); el.style.setProperty('--dx',c.dx); el.style.setProperty('--dy',c.dy);
     if(c.w) el.style.setProperty('--w',c.w); if(c.h) el.style.setProperty('--h',c.h);
     let face;
     if(!open) face='<div class="im q">?</div>';
     else if(c.kind==='keys') face=KEYS;
-    else if(c.kind==='marek') face='<div class="im marek">'+HEART+'<span>180 cm</span></div>';
+    else if(c.kind==='radio') face=RADIO;
+    else if(c.kind==='marek') face='<div class="im marek">'+HEART+'<span>rande</span></div>';
     else face='<img class="im" src="'+c.img+'" alt="">';
     el.innerHTML=face+'<span class="lb">'+(open?c.label:'Kapitola '+c.ch)+'</span>';
     box.appendChild(el);
